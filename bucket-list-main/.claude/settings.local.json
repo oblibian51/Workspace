@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(find C:UsersoblibWorkspacebucket-list-main -type f -name *.json -o -name *.md -o -name *.html -o -name *.js -o -name *.css)"
+    ]
+  }
+}

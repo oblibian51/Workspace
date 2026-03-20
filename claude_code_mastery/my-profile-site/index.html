@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>채창민 - 메모리 소자 엔지니어</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Caveat:wght@400;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            accent: {
+              50: '#fdf2f8',
+              100: '#fce7f3',
+              200: '#fbcfe8',
+              300: '#f8b4d4',
+              400: '#f472b6',
+              500: '#ec4899',
+              600: '#be123c',
+              700: '#9f1239',
+              800: '#7f1d1d',
+              900: '#500724',
+            }
+          },
+          fontFamily: {
+            mono: ['Menlo', 'Monaco', 'monospace'],
+            tech: ['Space Mono', 'monospace'],
+            handwriting: ['Caveat', 'cursive'],
+            arial: ['Arial', 'Helvetica', 'sans-serif'],
+          },
+          animation: {
+            'fade-in': 'fadeIn 0.6s ease-in-out',
+            'slide-up': 'slideUp 0.6s ease-out',
+          },
+          keyframes: {
+            fadeIn: {
+              '0%': { opacity: '0' },
+              '100%': { opacity: '1' },
+            },
+            slideUp: {
+              '0%': { opacity: '0', transform: 'translateY(20px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+          },
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+  </style>
+</head>
+<body class="bg-white dark:bg-zinc-950 text-gray-900 dark:text-gray-100 transition-colors duration-300">
+  <!-- Navbar -->
+  <nav class="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-white/80 dark:bg-zinc-950/80 border-b border-gray-200 dark:border-zinc-800 transition-all duration-300" id="navbar">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        <!-- Logo -->
+        <div class="flex items-center">
+          <a href="#" class="text-2xl font-bold font-handwriting text-accent-700 dark:text-accent-400">Chang-min Chae</a>
+        </div>
+
+        <!-- Desktop Menu -->
+        <div class="hidden md:flex items-center space-x-8">
+          <a href="#about" class="text-gray-600 dark:text-gray-300 hover:text-accent-700 dark:hover:text-accent-400 transition-colors">About</a>
+          <a href="#projects" class="text-gray-600 dark:text-gray-300 hover:text-accent-700 dark:hover:text-accent-400 transition-colors">Projects</a>
+          <a href="#contact" class="text-gray-600 dark:text-gray-300 hover:text-accent-700 dark:hover:text-accent-400 transition-colors">Contact</a>
+          <button id="theme-toggle" class="p-2 rounded-lg bg-gray-100 dark:bg-zinc-800 hover:bg-gray-200 dark:hover:bg-zinc-700 transition-colors">
+            <svg class="w-5 h-5 hidden dark:block" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
+            </svg>
+            <svg class="w-5 h-5 block dark:hidden" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l-2.121-2.121a1 1 0 00-1.414 1.414l2.121 2.121a1 1 0 001.414-1.414zM2.05 6.464l2.121 2.121a1 1 0 001.414-1.414L3.464 5.05a1 1 0 00-1.414 1.414zM5.464 5.464a1 1 0 00-1.414 1.414L6.05 8.95a1 1 0 001.414-1.414L5.464 5.464zm9.172 9.172a1 1 0 001.414-1.414l-2.121-2.121a1 1 0 00-1.414 1.414l2.121 2.121zM15.5 3a1 1 0 011 1v1a1 1 0 11-2 0V4a1 1 0 011-1zm0 12a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1z" clip-rule="evenodd"></path>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <div class="md:hidden flex items-center space-x-4">
+          <button id="theme-toggle-mobile" class="p-2 rounded-lg bg-gray-100 dark:bg-zinc-800">
+            <svg class="w-5 h-5 hidden dark:block" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
+            </svg>
+            <svg class="w-5 h-5 block dark:hidden" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l-2.121-2.121a1 1 0 00-1.414 1.414l2.121 2.121a1 1 0 001.414-1.414zM2.05 6.464l2.121 2.121a1 1 0 001.414-1.414L3.464 5.05a1 1 0 00-1.414 1.414zM5.464 5.464a1 1 0 00-1.414 1.414L6.05 8.95a1 1 0 001.414-1.414L5.464 5.464zm9.172 9.172a1 1 0 001.414-1.414l-2.121-2.121a1 1 0 00-1.414 1.414l2.121 2.121zM15.5 3a1 1 0 011 1v1a1 1 0 11-2 0V4a1 1 0 011-1zm0 12a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1z" clip-rule="evenodd"></path>
+            </svg>
+          </button>
+          <button id="mobile-menu-btn" class="p-2 rounded-lg bg-gray-100 dark:bg-zinc-800">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div id="mobile-menu" class="hidden md:hidden pb-4 space-y-2">
+        <a href="#about" class="block px-4 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-zinc-800 transition-colors">About</a>
+        <a href="#projects" class="block px-4 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-zinc-800 transition-colors">Projects</a>
+        <a href="#contact" class="block px-4 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-zinc-800 transition-colors">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="pt-32 pb-20 px-4 sm:px-6 lg:px-8" id="hero">
+    <div class="max-w-4xl mx-auto text-center animate-fade-in">
+      <h1 class="text-5xl sm:text-6xl font-bold mb-6 bg-gradient-to-r from-accent-700 to-accent-600 dark:from-accent-400 dark:to-accent-300 bg-clip-text text-transparent">
+        안녕하세요,
+      </h1>
+      <h2 class="text-3xl sm:text-4xl font-bold mb-6 bg-gradient-to-r from-accent-800 to-accent-600 dark:from-accent-300 dark:to-accent-500 bg-clip-text text-transparent">
+        저는 채창민입니다
+      </h2>
+      <p class="inline-block text-xl font-bold mb-8 px-4 py-1 bg-accent-100 dark:bg-accent-900 text-accent-700 dark:text-accent-300 rounded-full">
+        메모리 소자 엔지니어
+      </p>
+
+      <div class="space-y-4 mb-10 text-lg text-gray-700 dark:text-gray-300">
+        <p>반도체 메모리 소자의 설계, 공정 및 특성 분석을 전문으로 하는 엔지니어입니다.</p>
+        <p>DRAM, NAND Flash 등 차세대 메모리 기술 개발을 통해 더 빠르고 효율적인 저장 솔루션을 연구합니다.</p>
+      </div>
+
+      <div class="flex flex-col sm:flex-row justify-center gap-4">
+        <a href="#contact" class="px-8 py-3 bg-accent-700 hover:bg-accent-800 text-white rounded-lg font-semibold transition-colors duration-300">
+          연락하기
+        </a>
+        <a href="#projects" class="px-8 py-3 border-2 border-accent-700 text-accent-700 dark:text-accent-400 dark:border-accent-400 hover:bg-accent-50 dark:hover:bg-zinc-900 rounded-lg font-semibold transition-colors duration-300">
+          프로젝트 보기
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="py-20 px-4 sm:px-6 lg:px-8 bg-gray-50 dark:bg-zinc-900/50">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="text-4xl font-bold mb-12 text-center text-gray-900 dark:text-gray-100 animate-fade-in">
+        About
+      </h2>
+
+      <div class="grid md:grid-cols-3 gap-6 mb-12">
+        <!-- Stat Card 1 -->
+        <div class="glass-card p-6 rounded-lg text-center animate-slide-up">
+          <p class="text-4xl font-bold text-accent-700 dark:text-accent-400 mb-2">10+</p>
+          <p class="text-gray-600 dark:text-gray-400">Years of Experience</p>
+        </div>
+
+        <!-- Stat Card 2 -->
+        <div class="glass-card p-6 rounded-lg text-center animate-slide-up" style="animation-delay: 0.1s;">
+          <p class="text-4xl font-bold text-accent-700 dark:text-accent-400 mb-2">15+</p>
+          <p class="text-gray-600 dark:text-gray-400">Projects Completed</p>
+        </div>
+
+        <!-- Stat Card 3 -->
+        <div class="glass-card p-6 rounded-lg text-center animate-slide-up" style="animation-delay: 0.2s;">
+          <p class="text-4xl font-bold text-accent-700 dark:text-accent-400 mb-2">5+</p>
+          <p class="text-gray-600 dark:text-gray-400">Patents & Publications</p>
+        </div>
+      </div>
+
+      <div class="glass-card p-8 rounded-lg animate-fade-in">
+        <h3 class="text-2xl font-bold mb-4 text-gray-900 dark:text-gray-100">About Me</h3>
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+          메모리 소자 개발 분야에서 10년 이상의 경험을 가진 엔지니어입니다. DRAM과 NAND Flash 메모리의 설계, 공정 최적화, 그리고 신뢰성 분석에 특화되어 있습니다.
+        </p>
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+          반도체 산업의 미래를 이끌 차세대 메모리 기술 개발에 열정을 가지고 있으며, 지속적인 혁신과 기술 향상을 추구합니다.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects" class="py-20 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="text-4xl font-bold mb-12 text-center text-gray-900 dark:text-gray-100 animate-fade-in">
+        Projects
+      </h2>
+
+      <div class="grid md:grid-cols-2 gap-8">
+        <!-- Project Card 1 -->
+        <div class="glass-card rounded-lg overflow-hidden hover:shadow-lg transition-shadow duration-300 animate-slide-up">
+          <div class="h-48 bg-gradient-to-br from-accent-600 to-accent-800 flex items-center justify-center">
+            <p class="text-white font-arial text-4xl font-bold tracking-wider">DRAM Architecture</p>
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold mb-2 text-gray-900 dark:text-gray-100">차세대 DRAM 셀 구조 연구</h3>
+            <p class="text-gray-600 dark:text-gray-400 mb-4">
+              고용량, 저전력 DRAM 셀 구조 설계 및 특성 분석. 신규 메모리 구조를 통한 성능 최적화 연구.
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1 bg-accent-100 dark:bg-accent-900 text-accent-700 dark:text-accent-300 rounded-full text-sm font-mono">DRAM</span>
+              <span class="px-3 py-1 bg-accent-100 dark:bg-accent-900 text-accent-700 dark:text-accent-300 rounded-full text-sm font-mono">Design</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project Card 2 -->
+        <div class="glass-card rounded-lg overflow-hidden hover:shadow-lg transition-shadow duration-300 animate-slide-up" style="animation-delay: 0.1s;">
+          <div class="h-48 bg-gradient-to-br from-accent-500 to-accent-700 flex items-center justify-center">
+            <p class="text-white font-arial text-4xl font-bold tracking-wider">NAND Analysis</p>
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold mb-2 text-gray-900 dark:text-gray-100">NAND Flash 신뢰성 분석 툴</h3>
+            <p class="text-gray-600 dark:text-gray-400 mb-4">
+              고속 데이터 분석 플랫폼 개발로 NAND Flash의 신뢰성 및 수명 특성을 정량화.
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1 bg-accent-100 dark:bg-accent-900 text-accent-700 dark:text-accent-300 rounded-full text-sm font-mono">NAND</span>
+              <span class="px-3 py-1 bg-accent-100 dark:bg-accent-900 text-accent-700 dark:text-accent-300 rounded-full text-sm font-mono">Analysis</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project Card 3 -->
+        <div class="glass-card rounded-lg overflow-hidden hover:shadow-lg transition-shadow duration-300 animate-slide-up" style="animation-delay: 0.2s;">
+          <div class="h-48 bg-gradient-to-br from-accent-700 to-accent-900 flex items-center justify-center">
+            <p class="text-white font-arial text-4xl font-bold tracking-wider">Simulation</p>
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold mb-2 text-gray-900 dark:text-gray-100">메모리 소자 특성 시뮬레이터</h3>
+            <p class="text-gray-600 dark:text-gray-400 mb-4">
+              메모리 소자의 전자 특성 및 동작을 시뮬레이션하는 고급 툴 개발. 설계 최적화 지원.
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1 bg-accent-100 dark:bg-accent-900 text-accent-700 dark:text-accent-300 rounded-full text-sm font-mono">Simulation</span>
+              <span class="px-3 py-1 bg-accent-100 dark:bg-accent-900 text-accent-700 dark:text-accent-300 rounded-full text-sm font-mono">Python</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="py-20 px-4 sm:px-6 lg:px-8 bg-gray-50 dark:bg-zinc-900/50">
+    <div class="max-w-2xl mx-auto">
+      <h2 class="text-4xl font-bold mb-12 text-center text-gray-900 dark:text-gray-100 animate-fade-in">
+        Get in Touch
+      </h2>
+
+      <div class="glass-card p-8 rounded-lg mb-8">
+        <div class="flex flex-col space-y-6 mb-8">
+          <div class="flex items-center space-x-4">
+            <svg class="w-6 h-6 text-accent-700 dark:text-accent-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"></path>
+              <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"></path>
+            </svg>
+            <div>
+              <p class="text-gray-600 dark:text-gray-400 text-sm">Email</p>
+              <a href="mailto:contact@example.com" class="text-gray-900 dark:text-gray-100 font-semibold hover:text-accent-700 dark:hover:text-accent-400">
+                contact@example.com
+              </a>
+            </div>
+          </div>
+
+          <div class="flex items-center space-x-4">
+            <svg class="w-6 h-6 text-accent-700 dark:text-accent-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"></path>
+            </svg>
+            <div>
+              <p class="text-gray-600 dark:text-gray-400 text-sm">Location</p>
+              <p class="text-gray-900 dark:text-gray-100 font-semibold">Seoul, South Korea</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact Form -->
+        <form id="contact-form" class="space-y-4">
+          <div>
+            <label for="name" class="block text-sm font-semibold text-gray-900 dark:text-gray-100 mb-2">
+              Name
+            </label>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              required
+              class="w-full px-4 py-2 rounded-lg bg-gray-100 dark:bg-zinc-800 border border-gray-300 dark:border-zinc-700 focus:outline-none focus:ring-2 focus:ring-accent-700 dark:focus:ring-accent-400 transition-colors"
+              placeholder="Your name"
+            />
+          </div>
+
+          <div>
+            <label for="email" class="block text-sm font-semibold text-gray-900 dark:text-gray-100 mb-2">
+              Email
+            </label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              required
+              class="w-full px-4 py-2 rounded-lg bg-gray-100 dark:bg-zinc-800 border border-gray-300 dark:border-zinc-700 focus:outline-none focus:ring-2 focus:ring-accent-700 dark:focus:ring-accent-400 transition-colors"
+              placeholder="your@email.com"
+            />
+          </div>
+
+          <div>
+            <label for="message" class="block text-sm font-semibold text-gray-900 dark:text-gray-100 mb-2">
+              Message
+            </label>
+            <textarea
+              id="message"
+              name="message"
+              rows="4"
+              required
+              class="w-full px-4 py-2 rounded-lg bg-gray-100 dark:bg-zinc-800 border border-gray-300 dark:border-zinc-700 focus:outline-none focus:ring-2 focus:ring-accent-700 dark:focus:ring-accent-400 transition-colors resize-none"
+              placeholder="Your message..."
+            ></textarea>
+          </div>
+
+          <button
+            type="submit"
+            class="w-full px-6 py-3 bg-accent-700 hover:bg-accent-800 text-white rounded-lg font-semibold transition-colors duration-300"
+          >
+            Send Message
+          </button>
+        </form>
+        <p id="form-message" class="text-center text-sm mt-4 hidden"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-8 px-4 sm:px-6 lg:px-8 border-t border-gray-200 dark:border-zinc-800 bg-white dark:bg-zinc-950">
+    <div class="max-w-4xl mx-auto text-center">
+      <p class="text-gray-600 dark:text-gray-400 mb-2">
+        <span class="font-bold text-gray-900 dark:text-gray-100">채창민</span> - 메모리 소자 엔지니어
+      </p>
+      <p class="text-sm text-gray-500 dark:text-gray-500">
+        © 2026. All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>카운터 앱</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100">
+    <div class="flex items-center justify-center min-h-screen">
+        <div class="bg-white rounded-lg shadow-lg p-8 w-80">
+            <h1 class="text-3xl font-bold text-center text-gray-800 mb-8">카운터</h1>
+
+            <!-- 카운터 표시 -->
+            <div class="bg-gradient-to-r from-yellow-100 to-yellow-50 rounded-lg p-8 mb-8 border-2 border-yellow-300">
+                <p class="text-6xl font-bold text-center text-yellow-600" id="counter">0</p>
+            </div>
+
+            <!-- 버튼 그룹 -->
+            <div class="space-y-3">
+                <!-- 증가 버튼 -->
+                <button
+                    onclick="increment()"
+                    class="w-full bg-yellow-400 hover:bg-yellow-500 text-gray-900 font-bold py-3 px-4 rounded-lg transition-colors duration-200 active:bg-yellow-600"
+                >
+                    + 증가
+                </button>
+
+                <!-- 감소 버튼 -->
+                <button
+                    onclick="decrement()"
+                    class="w-full bg-yellow-400 hover:bg-yellow-500 text-gray-900 font-bold py-3 px-4 rounded-lg transition-colors duration-200 active:bg-yellow-600"
+                >
+                    - 감소
+                </button>
+
+                <!-- 리셋 버튼 -->
+                <button
+                    onclick="reset()"
+                    class="w-full bg-yellow-300 hover:bg-yellow-400 text-gray-900 font-bold py-3 px-4 rounded-lg transition-colors duration-200 active:bg-yellow-500"
+                >
+                    ↺ 리셋
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let count = 0;
+
+        function increment() {
+            count++;
+            updateDisplay();
+        }
+
+        function decrement() {
+            count--;
+            updateDisplay();
+        }
+
+        function reset() {
+            count = 0;
+            updateDisplay();
+        }
+
+        function updateDisplay() {
+            document.getElementById('counter').textContent = count;
+        }
+    </script>
+</body>
+</html>

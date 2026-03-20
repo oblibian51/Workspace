@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="ko" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="김민준 - 풀스택 개발자 포트폴리오 및 이력서" />
+  <meta name="keywords" content="개발자, 포트폴리오, React, JavaScript, 풀스택" />
+  <meta property="og:title" content="김민준 | 풀스택 개발자" />
+  <meta property="og:description" content="5년 경력의 풀스택 개발자 포트폴리오" />
+  <title>김민준 | 풀스택 개발자</title>
+
+  <!-- Fonts: Pretendard for Korean -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css"
+        rel="stylesheet" />
+
+  <!-- Anti-FOUC: Dark mode by default -->
+  <script>
+    (function() {
+      const stored = localStorage.getItem('theme');
+      const sys = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (stored === 'dark' || (!stored && sys)) {
+        document.documentElement.classList.add('dark');
+      } else if (stored === 'light') {
+        document.documentElement.classList.remove('dark');
+      }
+    })();
+  </script>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Pretendard', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
+          },
+          colors: {
+            surface: {
+              0: '#09090b',  // page bg
+              1: '#111116',  // section alt bg
+              2: '#18181b',  // card bg
+              3: '#27272a',  // raised card
+            },
+            accent: {
+              DEFAULT: '#6366f1',
+              light: '#a5b4fc',
+              cyan: '#22d3ee',
+              glow: 'rgba(99,102,241,0.3)',
+            },
+          },
+          animation: {
+            'glow-pulse': 'glowPulse 4s ease-in-out infinite',
+          },
+          keyframes: {
+            glowPulse: {
+              '0%,100%': { opacity: '0.4' },
+              '50%': { opacity: '0.8' },
+            },
+          },
+        },
+      }
+    }
+  </script>
+
+  <!-- Tailwind Component Styles -->
+  <style>
+    @layer components {
+      .eyebrow {
+        @apply text-xs uppercase tracking-widest font-semibold text-accent-DEFAULT mb-2;
+      }
+
+      .section-heading {
+        @apply text-4xl sm:text-5xl font-bold text-white mb-12;
+      }
+
+      .nav__link {
+        @apply px-4 py-2 text-sm font-medium text-gray-300 rounded-md
+               hover:text-white transition-colors duration-200 relative
+               after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5
+               after:bg-gradient-to-r after:from-accent-DEFAULT after:to-accent-cyan
+               after:transition-all after:duration-300 hover:after:w-full;
+      }
+
+      .nav__link--active {
+        @apply text-white after:w-full;
+      }
+
+      .glass-card {
+        @apply backdrop-filter backdrop-blur-xl bg-surface-2 border border-white/7 rounded-xl;
+      }
+
+      .btn--primary {
+        @apply inline-flex items-center px-6 py-3 bg-accent-DEFAULT text-white
+               font-medium rounded-lg hover:bg-accent-light focus:outline-none
+               focus:ring-2 focus:ring-accent-light focus:ring-offset-2
+               focus:ring-offset-surface-0
+               transition-all duration-200 hover:shadow-lg hover:shadow-accent-glow;
+      }
+
+      .btn--secondary {
+        @apply inline-flex items-center px-6 py-3 border border-white/10 text-white
+               font-medium rounded-lg hover:border-white/20 hover:bg-surface-3
+               focus:outline-none focus:ring-2 focus:ring-accent-DEFAULT
+               focus:ring-offset-2 focus:ring-offset-surface-0
+               transition-all duration-200;
+      }
+
+      .skill__bar {
+        @apply h-2 rounded-full transition-all duration-700;
+        background: linear-gradient(90deg, #6366f1, #22d3ee);
+      }
+
+      .tag {
+        @apply px-3 py-1 text-xs rounded-full bg-white/5 border border-white/10
+               text-gray-300 font-medium;
+      }
+
+      .glow-card {
+        @apply glass-card p-6 transition-all duration-300;
+      }
+
+      .glow-card:hover {
+        @apply shadow-lg border-white/10;
+        box-shadow: 0 0 30px rgba(99, 102, 241, 0.2);
+      }
+
+      .gradient-text {
+        @apply bg-gradient-to-r from-accent-DEFAULT to-accent-cyan bg-clip-text text-transparent;
+      }
+    }
+  </style>
+
+  <!-- Custom CSS (animations, scroll progress, etc) -->
+  <link rel="stylesheet" href="styles/style.css" />
+</head>
+
+<body class="bg-surface-0 text-gray-100 font-sans">
+
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" id="scrollProgress" role="progressbar"
+       aria-label="페이지 스크롤 진행도" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+  </div>
+
+  <!-- Navigation -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-surface-0/80 backdrop-blur-xl border-b border-white/5"
+          role="banner">
+    <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16
+                flex items-center justify-between"
+         aria-label="메인 네비게이션">
+
+      <!-- Logo / Name -->
+      <a href="#hero" class="text-xl font-bold gradient-text hover:opacity-80 transition-opacity"
+         aria-label="홈으로 이동">김민준</a>
+
+      <!-- Desktop Nav Links -->
+      <ul class="hidden md:flex items-center gap-1" role="list">
+        <li><a href="#about"      class="nav__link" data-section="about">소개</a></li>
+        <li><a href="#experience" class="nav__link" data-section="experience">경력</a></li>
+        <li><a href="#skills"     class="nav__link" data-section="skills">기술</a></li>
+        <li><a href="#projects"   class="nav__link" data-section="projects">프로젝트</a></li>
+        <li><a href="#social"     class="nav__link" data-section="social">소셜</a></li>
+        <li><a href="#contact"    class="nav__link" data-section="contact">연락처</a></li>
+      </ul>
+
+      <!-- Right controls: Dark mode toggle + Mobile menu -->
+      <div class="flex items-center gap-3">
+        <button id="themeToggle"
+                class="p-2 rounded-lg text-gray-400 hover:text-white
+                       hover:bg-white/5 transition-colors"
+                aria-label="다크모드 전환"
+                aria-pressed="false">
+          <!-- Sun icon (shown in light mode) -->
+          <svg id="iconSun" class="hidden w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <!-- Moon icon (shown in dark mode) -->
+          <svg id="iconMoon" class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <!-- Mobile hamburger -->
+        <button id="mobileMenuToggle"
+                class="md:hidden p-2 rounded-lg text-gray-400 hover:text-white
+                       hover:bg-white/5 transition-colors"
+                aria-label="메뉴 열기"
+                aria-expanded="false"
+                aria-controls="mobileMenu">
+          <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-white/5 bg-surface-0"
+         role="menu">
+      <ul class="px-4 py-3 flex flex-col gap-1">
+        <li><a href="#about" class="nav__link block">소개</a></li>
+        <li><a href="#experience" class="nav__link block">경력</a></li>
+        <li><a href="#skills" class="nav__link block">기술</a></li>
+        <li><a href="#projects" class="nav__link block">프로젝트</a></li>
+        <li><a href="#social" class="nav__link block">소셜</a></li>
+        <li><a href="#contact" class="nav__link block">연락처</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <!-- ==================== HERO ==================== -->
+    <section id="hero" class="relative min-h-screen flex items-center pt-20 bg-surface-0 overflow-hidden"
+             aria-labelledby="hero-heading">
+      <!-- Background Glow Orbs -->
+      <div class="hero-glow-1"></div>
+      <div class="hero-glow-2"></div>
+
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 w-full
+                  grid md:grid-cols-2 gap-12 items-center relative z-10">
+        <!-- Text content -->
+        <div class="js-fade-in space-y-6">
+          <div>
+            <p class="eyebrow">FULLSTACK DEVELOPER</p>
+            <h1 id="hero-heading" class="text-5xl sm:text-6xl lg:text-7xl font-black text-white mb-4 leading-tight">
+              사용자 경험을<br />
+              <span class="gradient-text">코드로 만드는</span><br />
+              개발자
+            </h1>
+          </div>
+          <p class="text-lg text-gray-400 max-w-lg leading-relaxed">
+            5년 경력의 풀스택 개발자입니다. React, Node.js, TypeScript를 주로 사용하며,
+            성능과 사용성을 모두 고려한 웹 애플리케이션을 만드는 것을 좋아합니다.
+          </p>
+          <!-- CTA Buttons -->
+          <div class="flex flex-wrap gap-4 pt-4">
+            <a href="#contact" class="btn--primary">연락하기</a>
+            <a href="#projects" class="btn--secondary">프로젝트 보기</a>
+          </div>
+          <!-- Social Links in Hero -->
+          <div class="flex gap-3 pt-6">
+            <a href="https://github.com/kiminjun" target="_blank" rel="noopener noreferrer"
+               aria-label="GitHub 프로필"
+               class="p-2 rounded-lg text-gray-400 hover:text-white hover:bg-white/10
+                      transition-all">
+              <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+              </svg>
+            </a>
+            <a href="https://www.youtube.com/@kiminjun" target="_blank" rel="noopener noreferrer"
+               aria-label="YouTube 채널"
+               class="p-2 rounded-lg text-gray-400 hover:text-red-400 hover:bg-white/10
+                      transition-all">
+              <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+              </svg>
+            </a>
+            <a href="https://instagram.com/minjun.dev" target="_blank" rel="noopener noreferrer"
+               aria-label="Instagram 프로필"
+               class="p-2 rounded-lg text-gray-400 hover:text-pink-400 hover:bg-white/10
+                      transition-all">
+              <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2.5" y="2.5" width="19" height="19" rx="4.318"/>
+                <circle cx="12" cy="12" r="3.846"/>
+                <circle cx="18.5" cy="5.5" r="1.154"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Profile photo -->
+        <div class="js-fade-in flex justify-center">
+          <div class="relative">
+            <div class="absolute inset-0 bg-gradient-to-r from-accent-DEFAULT to-accent-cyan rounded-full opacity-20 blur-3xl animate-glow-pulse"></div>
+            <div class="w-72 h-72 rounded-full bg-gradient-to-br from-surface-2 to-surface-3
+                        flex items-center justify-center text-accent-light text-9xl font-black
+                        border-2 border-accent-glow relative z-10">
+              JM
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ABOUT ==================== -->
+    <section id="about" class="py-28 bg-surface-1"
+             aria-labelledby="about-heading">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <p class="eyebrow">ABOUT ME</p>
+        <h2 id="about-heading" class="section-heading">저에 대해 소개합니다</h2>
+        <div class="grid md:grid-cols-3 gap-10 mt-12">
+          <!-- Bio paragraphs -->
+          <div class="md:col-span-2 js-fade-in space-y-6">
+            <p class="text-gray-300 text-lg leading-relaxed">
+              서울 출신으로, 국민대학교 컴퓨터공학과를 졸업했습니다.
+              개발을 시작한 지 5년 동안 웹 기술의 전 분야를 경험했으며,
+              사용자의 입장에서 생각하고 문제를 해결하는 것을 중요하게 생각합니다.
+            </p>
+            <p class="text-gray-300 text-lg leading-relaxed">
+              현재는 카카오페이에서 결제 시스템의 프론트엔드를 담당하고 있으며,
+              대규모 프로젝트에서의 성능 최적화와 팀 협업 경험을 쌓고 있습니다.
+            </p>
+            <!-- Stats cards -->
+            <div class="grid grid-cols-3 gap-4 pt-6">
+              <div class="glow-card text-center">
+                <div class="text-3xl font-bold text-accent-DEFAULT">5</div>
+                <div class="text-sm text-gray-400 mt-2">년 경력</div>
+              </div>
+              <div class="glow-card text-center">
+                <div class="text-3xl font-bold text-accent-DEFAULT">20+</div>
+                <div class="text-sm text-gray-400 mt-2">프로젝트</div>
+              </div>
+              <div class="glow-card text-center">
+                <div class="text-3xl font-bold text-accent-DEFAULT">3</div>
+                <div class="text-sm text-gray-400 mt-2">기업</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Personal info card -->
+          <div class="glow-card js-fade-in h-fit">
+            <dl class="space-y-6">
+              <div>
+                <dt class="text-xs text-accent-DEFAULT uppercase tracking-widest font-semibold">이름</dt>
+                <dd class="text-white font-medium mt-1">김민준</dd>
+              </div>
+              <div>
+                <dt class="text-xs text-accent-DEFAULT uppercase tracking-widest font-semibold">이메일</dt>
+                <dd><a href="mailto:minjun.kim@example.com" class="text-accent-light hover:text-accent-cyan transition-colors">minjun.kim@example.com</a></dd>
+              </div>
+              <div>
+                <dt class="text-xs text-accent-DEFAULT uppercase tracking-widest font-semibold">위치</dt>
+                <dd class="text-gray-300">서울, 대한민국</dd>
+              </div>
+              <div>
+                <dt class="text-xs text-accent-DEFAULT uppercase tracking-widest font-semibold">학력</dt>
+                <dd class="text-sm text-gray-300">국민대학교 컴퓨터공학과<br />(2015-2019)</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== EXPERIENCE ==================== -->
+    <section id="experience" class="py-28 bg-surface-0"
+             aria-labelledby="experience-heading">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <p class="eyebrow">WORK EXPERIENCE</p>
+        <h2 id="experience-heading" class="section-heading">경력 사항</h2>
+        <!-- Timeline -->
+        <ol class="mt-12 space-y-8">
+          <li class="js-fade-in">
+            <article class="glow-card group">
+              <header class="flex flex-wrap items-start justify-between gap-4 mb-4">
+                <div>
+                  <p class="text-accent-light text-sm font-semibold mb-1">(주)카카오페이</p>
+                  <h3 class="text-2xl font-bold text-white">시니어 프론트엔드 개발자</h3>
+                </div>
+                <time class="text-sm text-gray-400 whitespace-nowrap">
+                  2021.03 - 현재
+                </time>
+              </header>
+              <ul class="space-y-2 text-gray-300 text-sm mb-4">
+                <li class="flex gap-2">
+                  <span class="text-accent-cyan mt-1">▪</span>
+                  <span>React 기반 결제 플로우 UI 개발 및 성능 최적화 (LCP 40% 개선)</span>
+                </li>
+                <li class="flex gap-2">
+                  <span class="text-accent-cyan mt-1">▪</span>
+                  <span>TypeScript 도입으로 버그 발생률 30% 감소</span>
+                </li>
+                <li class="flex gap-2">
+                  <span class="text-accent-cyan mt-1">▪</span>
+                  <span>팀 코딩 컨벤션 문서화 및 코드 리뷰 문화 정착</span>
+                </li>
+              </ul>
+              <!-- Tech tags -->
+              <div class="flex flex-wrap gap-2">
+                <span class="tag">React</span>
+                <span class="tag">TypeScript</span>
+                <span class="tag">Redux</span>
+              </div>
+            </article>
+          </li>
+
+          <li class="js-fade-in">
+            <article class="glow-card">
+              <header class="flex flex-wrap items-start justify-between gap-4 mb-4">
+                <div>
+                  <p class="text-accent-light text-sm font-semibold mb-1">(주)라인플러스</p>
+                  <h3 class="text-2xl font-bold text-white">프론트엔드 개발자</h3>
+                </div>
+                <time class="text-sm text-gray-400 whitespace-nowrap">
+                  2019.07 - 2021.02
+                </time>
+              </header>
+              <ul class="space-y-2 text-gray-300 text-sm mb-4">
+                <li class="flex gap-2">
+                  <span class="text-accent-cyan mt-1">▪</span>
+                  <span>글로벌 메신저 웹 클라이언트 개발 (Vue.js)</span>
+                </li>
+                <li class="flex gap-2">
+                  <span class="text-accent-cyan mt-1">▪</span>
+                  <span>관리자 대시보드 구축 및 유지보수</span>
+                </li>
+                <li class="flex gap-2">
+                  <span class="text-accent-cyan mt-1">▪</span>
+                  <span>국제화(i18n) 기능 구현으로 10개 언어 지원</span>
+                </li>
+              </ul>
+              <!-- Tech tags -->
+              <div class="flex flex-wrap gap-2">
+                <span class="tag">Vue.js</span>
+                <span class="tag">JavaScript</span>
+                <span class="tag">Webpack</span>
+              </div>
+            </article>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ==================== SKILLS ==================== -->
+    <section id="skills" class="py-28 bg-surface-1"
+             aria-labelledby="skills-heading">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <p class="eyebrow">TECH STACK</p>
+        <h2 id="skills-heading" class="section-heading">기술 스택</h2>
+        <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-10">
+
+          <!-- Language skills with bars -->
+          <div class="js-fade-in">
+            <h3 class="text-lg font-bold text-white mb-6 flex items-center gap-2">
+              <span class="w-1 h-6 bg-accent-DEFAULT rounded-full"></span> 언어
+            </h3>
+            <ul class="space-y-6" aria-label="프로그래밍 언어 숙련도">
+              <li>
+                <div class="flex justify-between text-sm mb-2">
+                  <span class="font-medium text-white">JavaScript</span><span class="text-gray-400">95%</span>
+                </div>
+                <div class="h-2 bg-white/5 rounded-full overflow-hidden">
+                  <div class="skill__bar" data-level="95" role="progressbar"
+                       aria-label="JavaScript 95%"
+                       aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+                </div>
+              </li>
+              <li>
+                <div class="flex justify-between text-sm mb-2">
+                  <span class="font-medium text-white">TypeScript</span><span class="text-gray-400">90%</span>
+                </div>
+                <div class="h-2 bg-white/5 rounded-full overflow-hidden">
+                  <div class="skill__bar" data-level="90" role="progressbar"
+                       aria-label="TypeScript 90%"
+                       aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
+                </div>
+              </li>
+              <li>
+                <div class="flex justify-between text-sm mb-2">
+                  <span class="font-medium text-white">Python</span><span class="text-gray-400">75%</span>
+                </div>
+                <div class="h-2 bg-white/5 rounded-full overflow-hidden">
+                  <div class="skill__bar" data-level="75" role="progressbar"
+                       aria-label="Python 75%"
+                       aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"></div>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Framework skills -->
+          <div class="js-fade-in">
+            <h3 class="text-lg font-bold text-white mb-6 flex items-center gap-2">
+              <span class="w-1 h-6 bg-accent-cyan rounded-full"></span> 프레임워크
+            </h3>
+            <div class="grid grid-cols-3 gap-3">
+              <div class="glow-card flex flex-col items-center p-4 text-center">
+                <span class="text-3xl mb-2">⚛️</span>
+                <span class="text-xs font-medium text-gray-300">React</span>
+              </div>
+              <div class="glow-card flex flex-col items-center p-4 text-center">
+                <span class="text-3xl mb-2">▲</span>
+                <span class="text-xs font-medium text-gray-300">Next.js</span>
+              </div>
+              <div class="glow-card flex flex-col items-center p-4 text-center">
+                <span class="text-3xl mb-2">💚</span>
+                <span class="text-xs font-medium text-gray-300">Vue.js</span>
+              </div>
+              <div class="glow-card flex flex-col items-center p-4 text-center">
+                <span class="text-3xl mb-2">🟢</span>
+                <span class="text-xs font-medium text-gray-300">Node.js</span>
+              </div>
+              <div class="glow-card flex flex-col items-center p-4 text-center">
+                <span class="text-3xl mb-2">🚀</span>
+                <span class="text-xs font-medium text-gray-300">Express</span>
+              </div>
+              <div class="glow-card flex flex-col items-center p-4 text-center">
+                <span class="text-3xl mb-2">🧠</span>
+                <span class="text-xs font-medium text-gray-300">TensorFlow</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tools -->
+          <div class="js-fade-in">
+            <h3 class="text-lg font-bold text-white mb-6 flex items-center gap-2">
+              <span class="w-1 h-6 bg-accent-light rounded-full"></span> 도구
+            </h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="tag">Git</span>
+              <span class="tag">Docker</span>
+              <span class="tag">AWS</span>
+              <span class="tag">Webpack</span>
+              <span class="tag">Jest</span>
+              <span class="tag">Figma</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PROJECTS ==================== -->
+    <section id="projects" class="py-28 bg-surface-0"
+             aria-labelledby="projects-heading">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <p class="eyebrow">PORTFOLIO</p>
+        <h2 id="projects-heading" class="section-heading">주요 프로젝트</h2>
+
+        <!-- Featured Project -->
+        <div class="mt-12 mb-20 js-fade-in">
+          <div class="grid md:grid-cols-2 gap-8 items-end">
+            <!-- Image area -->
+            <div class="relative h-96">
+              <div class="absolute inset-0 bg-gradient-to-br from-accent-DEFAULT via-accent-cyan to-purple-600
+                          rounded-2xl overflow-hidden">
+                <div class="absolute inset-0 flex items-center justify-center text-9xl opacity-20">
+                  🛍️
+                </div>
+              </div>
+            </div>
+            <!-- Card overlay -->
+            <div class="glow-card md:-ml-12 md:relative md:z-10 p-8">
+              <p class="eyebrow">FULL-STACK DEVELOPMENT</p>
+              <h3 class="text-3xl font-bold text-white mb-4">이커머스 플랫폼</h3>
+              <p class="text-gray-300 mb-6">
+                React와 Node.js로 구축한 풀스택 쇼핑몰. 실시간 재고 관리와
+                결제 기능이 통합되어 있으며, 대규모 트래픽을 처리할 수 있도록 최적화되었습니다.
+              </p>
+              <div class="flex flex-wrap gap-2 mb-6">
+                <span class="tag">React</span>
+                <span class="tag">Node.js</span>
+                <span class="tag">MongoDB</span>
+                <span class="tag">Stripe</span>
+              </div>
+              <div class="flex gap-4">
+                <a href="https://github.com/kiminjun/ecommerce" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-2 text-accent-light hover:text-accent-cyan transition-colors"
+                   aria-label="이커머스 플랫폼 GitHub 저장소">
+                  <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                  </svg>
+                  GitHub
+                </a>
+                <a href="#" class="inline-flex items-center gap-2 text-accent-light hover:text-accent-cyan transition-colors"
+                   aria-label="이커머스 플랫폼 라이브 데모">
+                  <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                    <polyline points="15 3 21 3 21 9"></polyline>
+                    <line x1="10" y1="14" x2="21" y2="3"></line>
+                  </svg>
+                  Demo
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Other Projects Grid -->
+        <div class="grid sm:grid-cols-2 gap-8">
+
+          <article class="glow-card js-fade-in group" aria-labelledby="proj2-title">
+            <div class="h-48 bg-gradient-to-br from-green-400/20 to-green-600/20 rounded-lg
+                        flex items-center justify-center text-white text-6xl font-bold mb-6
+                        group-hover:from-green-400/30 group-hover:to-green-600/30 transition-all">
+              💬
+            </div>
+            <h3 id="proj2-title" class="text-2xl font-bold text-white mb-3">
+              실시간 채팅 애플리케이션
+            </h3>
+            <p class="text-gray-300 text-sm mb-4">
+              Socket.io 기반 실시간 통신으로 구현한 채팅 애플리케이션.
+              사용자 인증 및 방 관리 기능 포함.
+            </p>
+            <div class="flex flex-wrap gap-2 mb-6">
+              <span class="tag">React</span>
+              <span class="tag">Socket.io</span>
+              <span class="tag">Express</span>
+            </div>
+            <div class="flex gap-4">
+              <a href="https://github.com/kiminjun/chat-app" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-2 text-accent-light hover:text-accent-cyan transition-colors text-sm"
+                 aria-label="채팅 앱 GitHub 저장소">
+                <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                </svg>
+                GitHub
+              </a>
+              <a href="#" class="inline-flex items-center gap-2 text-accent-light hover:text-accent-cyan transition-colors text-sm">
+                <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+                Demo
+              </a>
+            </div>
+          </article>
+
+          <article class="glow-card js-fade-in group" aria-labelledby="proj3-title">
+            <div class="h-48 bg-gradient-to-br from-purple-400/20 to-purple-600/20 rounded-lg
+                        flex items-center justify-center text-white text-6xl font-bold mb-6
+                        group-hover:from-purple-400/30 group-hover:to-purple-600/30 transition-all">
+              📝
+            </div>
+            <h3 id="proj3-title" class="text-2xl font-bold text-white mb-3">
+              개인 기술 블로그
+            </h3>
+            <p class="text-gray-300 text-sm mb-4">
+              Next.js와 MDX로 만든 정적 블로그. 마크다운 형식의 글을 작성하고
+              자동으로 배포됩니다.
+            </p>
+            <div class="flex flex-wrap gap-2 mb-6">
+              <span class="tag">Next.js</span>
+              <span class="tag">MDX</span>
+              <span class="tag">Vercel</span>
+            </div>
+            <div class="flex gap-4">
+              <a href="https://github.com/kiminjun/blog" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-2 text-accent-light hover:text-accent-cyan transition-colors text-sm"
+                 aria-label="블로그 GitHub 저장소">
+                <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                </svg>
+                GitHub
+              </a>
+              <a href="https://blog.kiminjun.dev" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-2 text-accent-light hover:text-accent-cyan transition-colors text-sm">
+                <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+                Live
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SOCIAL ==================== -->
+    <section id="social" class="py-28 bg-surface-1"
+             aria-labelledby="social-heading">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <p class="eyebrow">FIND ME ONLINE</p>
+        <h2 id="social-heading" class="section-heading">소셜 미디어</h2>
+        <p class="text-gray-400 mt-6 mb-12 max-w-2xl text-lg">
+          저를 소셜 미디어에서 팔로우하고 최신 개발 소식과 프로젝트 업데이트를 받아보세요.
+        </p>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+
+          <!-- GitHub -->
+          <a href="https://github.com/kiminjun" target="_blank" rel="noopener noreferrer"
+             class="social-card social-github js-fade-in" aria-label="GitHub 프로필">
+            <svg class="w-12 h-12 mb-3" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+            </svg>
+            <span class="font-semibold text-white">GitHub</span>
+            <span class="text-sm text-gray-400">@kiminjun</span>
+          </a>
+
+          <!-- YouTube -->
+          <a href="https://www.youtube.com/@kiminjun" target="_blank" rel="noopener noreferrer"
+             class="social-card social-youtube js-fade-in" aria-label="YouTube 채널">
+            <svg class="w-12 h-12 mb-3 text-red-500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+            </svg>
+            <span class="font-semibold text-white">YouTube</span>
+            <span class="text-sm text-gray-400">개발 튜토리얼</span>
+          </a>
+
+          <!-- Instagram -->
+          <a href="https://instagram.com/minjun.dev" target="_blank" rel="noopener noreferrer"
+             class="social-card social-instagram js-fade-in" aria-label="Instagram 프로필">
+            <svg class="w-12 h-12 mb-3 text-pink-500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="2" width="20" height="20" rx="5"/>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+              <circle cx="17.5" cy="6.5" r="1.5"/>
+            </svg>
+            <span class="font-semibold text-white">Instagram</span>
+            <span class="text-sm text-gray-400">@minjun.dev</span>
+          </a>
+
+          <!-- LinkedIn -->
+          <a href="https://linkedin.com/in/kiminjun" target="_blank" rel="noopener noreferrer"
+             class="social-card social-linkedin js-fade-in" aria-label="LinkedIn 프로필">
+            <svg class="w-12 h-12 mb-3 text-blue-500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.475-2.236-1.986-2.236-1.081 0-1.722.731-2.004 1.438-.103.249-.129.597-.129.946v5.421h-3.554V9h3.554v1.446h.051c.496-.9 1.7-1.846 3.497-1.846 3.657 0 4.33 2.407 4.33 5.538v6.314zM5.337 7.433c-1.144 0-2.063-.931-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.134-.924 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/>
+            </svg>
+            <span class="font-semibold text-white">LinkedIn</span>
+            <span class="text-sm text-gray-400">김민준</span>
+          </a>
+
+          <!-- Twitter/X -->
+          <a href="https://twitter.com/kiminjun_dev" target="_blank" rel="noopener noreferrer"
+             class="social-card social-twitter js-fade-in" aria-label="Twitter/X 프로필">
+            <svg class="w-12 h-12 mb-3 text-sky-500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M23.953 4.57a10 10 0 002.856-3.637A9.867 9.867 0 0123.995 3.5c-.82.365-1.697.666-2.614.883a4.928 4.928 0 01-8.5 4.477A14.948 14.948 0 011.07 4.476c-.4.869-.65 1.825-.65 2.859 0 3.46 1.76 6.508 4.431 8.312a4.9 4.9 0 01-2.231-.616v.061a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.937 4.937 0 004.604 3.417A9.868 9.868 0 012 21.54a13.994 13.994 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
+            </svg>
+            <span class="font-semibold text-white">Twitter</span>
+            <span class="text-sm text-gray-400">@kiminjun_dev</span>
+          </a>
+
+          <!-- Tistory Blog -->
+          <a href="https://kiminjun.tistory.com" target="_blank" rel="noopener noreferrer"
+             class="social-card social-tistory js-fade-in" aria-label="Tistory 블로그">
+            <svg class="w-12 h-12 mb-3 text-orange-500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+              <rect x="3" y="3" width="18" height="18" rx="2" opacity="0.2"/>
+              <path d="M8 8h8v8H8z"/>
+            </svg>
+            <span class="font-semibold text-white">Tistory</span>
+            <span class="text-sm text-gray-400">기술 블로그</span>
+          </a>
+
+          <!-- Notion Portfolio -->
+          <a href="https://www.notion.so/kiminjun" target="_blank" rel="noopener noreferrer"
+             class="social-card social-notion js-fade-in" aria-label="Notion 포트폴리오">
+            <svg class="w-12 h-12 mb-3" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M4 4h16v16H4z" stroke="currentColor" stroke-width="2" fill="none"/>
+              <path d="M6 8h12M6 12h12M6 16h8" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+            <span class="font-semibold text-white">Notion</span>
+            <span class="text-sm text-gray-400">포트폴리오</span>
+          </a>
+
+          <!-- Email -->
+          <a href="mailto:minjun.kim@example.com"
+             class="social-card social-email js-fade-in" aria-label="이메일 보내기">
+            <svg class="w-12 h-12 mb-3 text-indigo-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="4" width="20" height="16" rx="2"/>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+            </svg>
+            <span class="font-semibold text-white">Email</span>
+            <span class="text-sm text-gray-400">연락하기</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CONTACT ==================== -->
+    <section id="contact" class="py-28 bg-surface-0"
+             aria-labelledby="contact-heading">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <p class="eyebrow">GET IN TOUCH</p>
+        <h2 id="contact-heading" class="section-heading">연락하기</h2>
+        <div class="mt-12 grid md:grid-cols-2 gap-12">
+
+          <!-- Contact info -->
+          <div class="js-fade-in space-y-8">
+            <p class="text-lg text-gray-300 leading-relaxed">
+              프로젝트 협업이나 채용 문의 등 언제든지 연락 주세요.
+              빠른 응답을 드리겠습니다.
+            </p>
+            <address class="not-italic space-y-6">
+              <a href="mailto:minjun.kim@example.com" class="flex items-center gap-4 text-gray-300 hover:text-accent-light transition-colors group">
+                <div class="p-3 rounded-lg bg-white/5 group-hover:bg-accent-glow transition-colors">
+                  <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                  </svg>
+                </div>
+                <span>minjun.kim@example.com</span>
+              </a>
+              <a href="tel:+82-10-0000-0000" class="flex items-center gap-4 text-gray-300 hover:text-accent-light transition-colors group">
+                <div class="p-3 rounded-lg bg-white/5 group-hover:bg-accent-glow transition-colors">
+                  <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                  </svg>
+                </div>
+                <span>+82-10-0000-0000</span>
+              </a>
+            </address>
+          </div>
+
+          <!-- Contact form -->
+          <form id="contactForm" class="js-fade-in space-y-5" novalidate aria-label="연락처 양식">
+            <div>
+              <label for="name" class="block text-sm font-medium text-gray-300 mb-2">
+                이름 <span aria-hidden="true" class="text-accent-DEFAULT">*</span>
+              </label>
+              <input type="text" id="name" name="name" required
+                     class="w-full px-4 py-3 border border-white/10 bg-white/5 backdrop-blur
+                            rounded-lg text-white placeholder-gray-500
+                            focus:border-accent-DEFAULT focus:outline-none focus:ring-1 focus:ring-accent-glow
+                            transition-colors"
+                     aria-required="true"
+                     autocomplete="name"
+                     placeholder="이름을 입력해주세요" />
+              <p class="form__error hidden text-red-400 text-xs mt-1"
+                 role="alert" aria-live="polite"></p>
+            </div>
+            <div>
+              <label for="email" class="block text-sm font-medium text-gray-300 mb-2">
+                이메일 <span aria-hidden="true" class="text-accent-DEFAULT">*</span>
+              </label>
+              <input type="email" id="email" name="email" required
+                     class="w-full px-4 py-3 border border-white/10 bg-white/5 backdrop-blur
+                            rounded-lg text-white placeholder-gray-500
+                            focus:border-accent-DEFAULT focus:outline-none focus:ring-1 focus:ring-accent-glow
+                            transition-colors"
+                     aria-required="true"
+                     autocomplete="email"
+                     placeholder="이메일을 입력해주세요" />
+              <p class="form__error hidden text-red-400 text-xs mt-1"
+                 role="alert" aria-live="polite"></p>
+            </div>
+            <div>
+              <label for="message" class="block text-sm font-medium text-gray-300 mb-2">
+                메시지 <span aria-hidden="true" class="text-accent-DEFAULT">*</span>
+              </label>
+              <textarea id="message" name="message" rows="4" required
+                        class="w-full px-4 py-3 border border-white/10 bg-white/5 backdrop-blur
+                               rounded-lg text-white placeholder-gray-500
+                               focus:border-accent-DEFAULT focus:outline-none focus:ring-1 focus:ring-accent-glow
+                               transition-colors resize-none"
+                        aria-required="true"
+                        placeholder="메시지를 입력해주세요"></textarea>
+              <p class="form__error hidden text-red-400 text-xs mt-1"
+                 role="alert" aria-live="polite"></p>
+            </div>
+            <button type="submit" class="btn--primary w-full justify-center">
+              메시지 보내기
+            </button>
+            <p id="formSuccess" class="hidden text-accent-light text-sm text-center font-medium"
+               role="status" aria-live="polite">
+              메시지가 전송되었습니다. 감사합니다!
+            </p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-surface-1 border-t border-white/5 text-gray-400 py-8" role="contentinfo">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <p class="text-gray-300 font-medium">© 2026 김민준</p>
+      <p class="text-xs mt-2">Built with HTML, TailwindCSS, JavaScript</p>
+    </div>
+  </footer>
+
+  <!-- Main JavaScript -->
+  <script src="js/main.js" defer></script>
+</body>
+</html>

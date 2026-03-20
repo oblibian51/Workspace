@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>할 일 목록</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen py-8">
+    <div class="flex justify-center px-4">
+        <div class="w-full max-w-2xl">
+            <!-- 메인 카드 -->
+            <div class="bg-white rounded-xl shadow-2xl overflow-hidden">
+                <!-- 헤더 -->
+                <div class="bg-gradient-to-r from-blue-500 to-indigo-600 p-6">
+                    <h1 class="text-3xl font-bold text-white">📋 할 일 목록</h1>
+                </div>
+
+                <!-- 입력 섹션 -->
+                <div class="p-6 border-b border-gray-200">
+                    <div class="flex gap-2">
+                        <input
+                            type="text"
+                            id="todoInput"
+                            placeholder="새로운 할 일을 입력하세요..."
+                            class="flex-1 px-4 py-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-blue-500 transition-colors"
+                            onkeypress="handleEnter(event)"
+                        >
+                        <button
+                            onclick="addTodo()"
+                            class="bg-blue-500 hover:bg-blue-600 text-white font-bold py-3 px-6 rounded-lg transition-colors duration-200 active:bg-blue-700"
+                        >
+                            추가
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 할 일 목록 -->
+                <div class="p-6">
+                    <div id="todoList" class="space-y-2">
+                        <!-- 할 일 항목이 여기에 추가됨 -->
+                    </div>
+                    <p id="emptyMessage" class="text-center text-gray-400 py-8">
+                        할 일을 추가하면 여기에 표시됩니다.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let todos = [];
+
+        function addTodo() {
+            const input = document.getElementById('todoInput');
+            const text = input.value.trim();
+
+            if (text === '') {
+                alert('할 일을 입력해주세요!');
+                return;
+            }
+
+            // 새 할 일 객체 생성
+            const todo = {
+                id: Date.now(),
+                text: text,
+                completed: false
+            };
+
+            todos.push(todo);
+            saveTodos();
+            input.value = '';
+            renderTodos();
+            input.focus();
+        }
+
+        function toggleTodo(id) {
+            const todo = todos.find(t => t.id === id);
+            if (todo) {
+                todo.completed = !todo.completed;
+                saveTodos();
+                renderTodos();
+            }
+        }
+
+        function deleteTodo(id) {
+            todos = todos.filter(t => t.id !== id);
+            saveTodos();
+            renderTodos();
+        }
+
+        function renderTodos() {
+            const todoList = document.getElementById('todoList');
+            const emptyMessage = document.getElementById('emptyMessage');
+
+            // 빈 상태 표시
+            if (todos.length === 0) {
+                todoList.innerHTML = '';
+                emptyMessage.style.display = 'block';
+                return;
+            }
+
+            emptyMessage.style.display = 'none';
+
+            // 할 일 항목 렌더링
+            todoList.innerHTML = todos.map(todo => `
+                <div class="flex items-center gap-3 p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors group">
+                    <!-- 체크박스 -->
+                    <input
+                        type="checkbox"
+                        ${todo.completed ? 'checked' : ''}
+                        onchange="toggleTodo(${todo.id})"
+                        class="w-5 h-5 text-blue-500 rounded cursor-pointer focus:ring-2 focus:ring-blue-300"
+                    >
+
+                    <!-- 텍스트 -->
+                    <span class="flex-1 text-lg ${todo.completed ? 'line-through text-gray-400' : 'text-gray-800'}">
+                        ${escapeHtml(todo.text)}
+                    </span>
+
+                    <!-- 삭제 버튼 -->
+                    <button
+                        onclick="deleteTodo(${todo.id})"
+                        class="bg-red-500 hover:bg-red-600 text-white font-bold py-2 px-3 rounded-lg transition-colors duration-200 active:bg-red-700 opacity-0 group-hover:opacity-100"
+                    >
+                        삭제
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function handleEnter(event) {
+            if (event.key === 'Enter') {
+                addTodo();
+            }
+        }
+
+        function escapeHtml(text) {
+            const map = {
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#039;'
+            };
+            return text.replace(/[&<>"']/g, m => map[m]);
+        }
+
+        function saveTodos() {
+            localStorage.setItem('todos', JSON.stringify(todos));
+        }
+
+        function loadTodos() {
+            const saved = localStorage.getItem('todos');
+            todos = saved ? JSON.parse(saved) : [];
+            renderTodos();
+        }
+
+        // 초기 렌더링
+        loadTodos();
+        document.getElementById('todoInput').focus();
+    </script>
+</body>
+</html>
